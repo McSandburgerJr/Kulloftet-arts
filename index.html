@@ -234,16 +234,16 @@ label{display:block;font-weight:700;font-size:14px;margin:14px 0 4px}
 </div>
 <div class="toast" id="toast" hidden role="status"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 {
 /* ====== SETUP: fill these in (see README.md) ====== */
 const CONFIG={
-  url:'https://cxgzauycihqozbvbowku.supabase.co/rest/v1/',                // Supabase → Project Settings → API → Project URL
-  anonKey:'sb_publishable_ABc_ObtX1Ai_S_F-_veIWQ_9zUNeVQU',               // Supabase → Project Settings → API → anon public key
-  crewEmail:'crew@kulloftet.art',                                         // the shared crew user you create in Supabase
+  url:'https://cxgzauycihqozbvbowku.supabase.co/rest/v1/',   // Supabase → Project Settings → API → Project URL
+  anonKey:'sb_publishable_ABc_ObtX1Ai_S_F-_veIWQ_9zUNeVQU',      // Supabase → Project Settings → API Keys → Publishable key (or legacy anon key)
+  crewEmail:'crew@kulloftet.art',              // the shared crew user you create in Supabase
   bucket:'art',
-  giphyKey:''                                                             // optional: GIPHY API key for GIF search in comments (README step 6)
+  giphyKey:''                                  // optional: GIPHY API key for GIF search in comments (README step 6)
 };
 /* ================================================== */
 const MAX_MB=50;
@@ -456,7 +456,7 @@ async function sendComment(){
     const ins=await sb.from('comments').insert({post_id:p.id,body,gif_url:pending&&pending.url||null,gif_path:gifPath,author:myName,device});
     if(ins.error){if(gifPath)await sb.storage.from(CONFIG.bucket).remove([gifPath]);throw ins.error}
     resetComposer();closeGifs();lastCmKey='';await load();cms.scrollTop=cms.scrollHeight;
-  }catch(e){cmErr.textContent='Could not send that comment. Please try again.'}
+  }catch(e){console.error('Kulloftet comment error',e);cmErr.textContent='Could not send that comment: '+((e&&e.message)||'unknown error')}
   sending=false;b.disabled=false;b.textContent='Send';
 }
 $('#cmF').onsubmit=e=>{e.preventDefault();sendComment()};
@@ -559,7 +559,8 @@ $('#upF').onsubmit=async e=>{
     closeM($('#up'));flash('Hung on the wall.');load();
   }catch(err){
     const m=String(err&&err.message||'');
-    upErr.textContent=/size|large|413/i.test(m)?'That file is too big for the gallery.':/quota|storage/i.test(m)?'The gallery storage is full. Take some old works down first.':'Upload failed. Please try again.';
+    console.error('Kulloftet upload error',err);
+    upErr.textContent=/exceeded the maximum|too large|413/i.test(m)?'That file is too big for the gallery.':'Upload failed: '+(m||'unknown error');
     b.disabled=false;b.textContent='Hang it';
   }
 };
@@ -580,10 +581,10 @@ function gate(msg){$('#tools').hidden=true;$('#empty').hidden=true;$('#count').t
   let session=(await sb.auth.getSession()).data.session;
   if(code){
     const r=await sb.auth.signInWithPassword({email:CONFIG.crewEmail,password:code});
-    if(r.error&&!session){gate('That invite link did not work. Ask a friend for the current link.');return}
+    if(r.error&&!session){console.error('Kulloftet sign-in error',r.error);gate('That invite link did not work. Ask a friend for the current link. (Supabase said: '+(r.error.message||'unknown error')+')');return}
     if(!r.error)session=r.data.session;
   }
- if(!session){gate('Kulloftet arts is invite-only. Open it with the link your friends sent you.');return}
+  if(!session){gate('Kulloftet arts is invite-only. Open it with the link your friends sent you.');return}
   $('#tools').hidden=false;
   await load();
   sb.channel('wall')
@@ -598,4 +599,3 @@ function gate(msg){$('#tools').hidden=true;$('#empty').hidden=true;$('#count').t
 </script>
 </body>
 </html>
-
