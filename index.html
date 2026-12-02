@@ -583,7 +583,7 @@ function gate(msg){$('#tools').hidden=true;$('#empty').hidden=true;$('#count').t
     if(r.error&&!session){gate('That invite link did not work. Ask a friend for the current link.');return}
     if(!r.error)session=r.data.session;
   }
-  if(!session){gate('Kulloftet arts is invite-only. Open it with the link your friends sent you.');return}
+ if(!session){gate('Kulloftet arts is invite-only. Open it with the link your friends sent you.');return}
   $('#tools').hidden=false;
   await load();
   sb.channel('wall')
@@ -598,3 +598,4 @@ function gate(msg){$('#tools').hidden=true;$('#empty').hidden=true;$('#count').t
 </script>
 </body>
 </html>
+
