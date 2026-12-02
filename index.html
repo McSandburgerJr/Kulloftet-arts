@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Kulloftet arts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Serif+Text:ital@0;1&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a pompous little museum for very silly pictures — deadpan grandeur.
+   IDEA: a salon-hang gallery wall; every upload is a gilt-framed work with a placard.
+   PICTURE: the wall itself — frames on wires, damask wallpaper, placards under each.
+   COLOUR and TYPE: oxblood/rose wall, gilt frames, ivory placards; DM Serif Display titles, DM Serif Text placards, Karla UI.
+   LAYOUT: modest title row and toolbar, then the wall fills the page in masonry columns. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e6c3bb,#2a0c12);--pat:light-dark(#d9aea5,#38131b);
+--ink:light-dark(#2b0f14,#f7e8e3);--soft:light-dark(#5e2c33,#d9b6ae);
+--ox:light-dark(#7a1b2a,#f0c9a0);--oxInk:light-dark(#fff6ef,#2a0c12);
+--card:light-dark(#fbf6ec,#f3ead9);--cardInk:#2b1a14;--mat:#f5efe2;--wire:light-dark(#6d4a3c,#b49580);
+--panel:light-dark(#fffaf4,#3a1219);--line:light-dark(#c99a90,#5a2630);
+--gilt:linear-gradient(135deg,#94671a,#f2d688 26%,#b8892c 48%,#f8e5a4 70%,#8a6017)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(circle,var(--pat) 0 2px,transparent 2.5px),radial-gradient(circle,var(--pat) 0 1px,transparent 1.5px);
+background-size:34px 34px,34px 34px;background-position:0 0,17px 17px;min-height:100vh}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px);max-width:1340px;margin:0 auto}
+header.band{padding-bottom:0}
+h1{font:400 clamp(36px,6vw,56px)/1.05 "DM Serif Display",Georgia,serif;margin:0;text-wrap:balance}
+h1 i{color:var(--ox)}
+.sub{margin:6px 0 0;color:var(--soft);font-size:16px}
+.rail{height:6px;margin:20px 0 0;border-radius:3px;background:var(--gilt);box-shadow:0 2px 3px rgba(0,0,0,.25)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.tools .grow{flex:1 1 180px}
+button,input{font:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font-weight:700}
+.btn.main{background:var(--ox);color:var(--oxInk);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.btn.main:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.search{width:100%;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px}
+:focus-visible{outline:3px solid var(--ox);outline-offset:2px}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--soft)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:14px;font-size:15px}
+.wall{columns:3 250px;column-gap:clamp(22px,3vw,44px);padding-top:8px}
+.work{break-inside:avoid;display:inline-block;width:100%;margin:0 0 40px;position:relative;padding-top:22px}
+.work::before{content:"";position:absolute;top:2px;left:50%;width:46%;height:22px;transform:translateX(-50%);
+background:linear-gradient(to top right,transparent calc(50% - 1px),var(--wire) 50%,transparent calc(50% + 1px)) left/50% 100% no-repeat,
+linear-gradient(to top left,transparent calc(50% - 1px),var(--wire) 50%,transparent calc(50% + 1px)) right/50% 100% no-repeat}
+.work::after{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#3b2a20;box-shadow:inset 1px 1px 0 #a88}
+.work.new{animation:hang .6s cubic-bezier(.3,1.5,.5,1) both;transform-origin:50% 0}
+@keyframes hang{from{opacity:0;transform:rotate(-4deg) translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.work.new{animation:none}}
+.frame{display:block;width:100%;padding:13px;border:0;border-radius:2px;cursor:zoom-in;background:var(--gilt);
+box-shadow:inset 0 0 0 2px #5e410f,inset 0 0 0 5px rgba(255,236,170,.35),0 14px 24px -10px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.25)}
+.frame{position:relative}
+.frame .tag{position:absolute;top:22px;left:22px;background:rgba(20,8,8,.75);color:#fff6ef;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;pointer-events:none}
+.frame img,.frame video{display:block;width:100%;height:auto;min-height:60px;background:var(--mat);padding:10px;box-shadow:0 0 0 2px #5a3d0e,inset 0 0 0 1px rgba(0,0,0,.12)}
+.plac{margin:14px auto 0;width:86%;background:var(--card);color:var(--cardInk);padding:10px 12px 8px;border-radius:2px;box-shadow:0 3px 8px rgba(0,0,0,.22)}
+.plac h3{margin:0;font:italic 400 18px/1.25 "DM Serif Text",Georgia,serif;overflow-wrap:anywhere}
+.plac p{margin:2px 0 0;font-size:13px;color:#5d4a40;overflow-wrap:anywhere}
+.plac .med{font-family:"DM Serif Text",Georgia,serif;font-size:14px;color:#3e2c24}
+.row{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:6px;border-top:1px solid #e3d6c2;padding-top:6px}
+.ha,.del{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #d5c3aa;background:#fff;color:#2b1a14;cursor:pointer;font-weight:700;font-size:14px;white-space:nowrap}
+.ha.on{background:#7a1b2a;border-color:#7a1b2a;color:#fff6ef}
+.del{border-color:transparent;background:none;color:#8a5a4e;font-weight:600}
+.ha:disabled{cursor:default;opacity:.75}
+.empty{display:grid;justify-items:center;text-align:center;gap:14px;padding:30px 0 60px}
+.empty .frame{width:min(340px,80vw);aspect-ratio:4/3;cursor:default;display:grid;place-items:center}
+.empty .frame span{display:grid;place-items:center;width:100%;height:100%;background:var(--mat);color:#6d5546;font:italic 20px "DM Serif Text",serif;padding:16px;box-shadow:0 0 0 2px #5a3d0e}
+.none{color:var(--soft)}
+.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(20,4,8,.72)}
+.modal[hidden]{display:none}
+.sheet{background:var(--panel);color:var(--ink);width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:14px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.sheet h2{margin:0 0 12px;font:400 30px/1.1 "DM Serif Display",serif}
+.drop{display:grid;place-items:center;text-align:center;min-height:170px;border:2px dashed var(--line);border-radius:10px;padding:14px;cursor:pointer;color:var(--soft)}
+.drop.over{border-color:var(--ox);background:rgba(122,27,42,.08)}
+.drop img,.drop video{max-width:100%;max-height:260px;display:block;border-radius:4px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 4px}
+.field{width:100%;min-height:44px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
+.acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.err{color:light-dark(#a1122b,#ff9aa8);font-size:14px;margin:8px 0 0;min-height:1em}
+.lb{place-items:stretch;padding:16px 64px 16px 16px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:20px;width:min(1400px,100%);height:calc(100vh - 32px);margin:0 auto}
+.view{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0}
+.lb .pic{display:grid;place-items:center;min-height:0}
+.lb .pic img,.lb .pic video{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;background:var(--mat);padding:10px;border:12px solid #c9a24a;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.lb .bar{display:flex;align-items:center;gap:12px;justify-content:center}
+.side{display:flex;flex-direction:column;min-height:0;background:var(--panel);color:var(--ink);border-radius:14px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.lb .plac{width:auto;margin:0;box-shadow:none;border:1px solid #e3d6c2}
+.cmh{margin:14px 0 6px;font:400 22px/1.2 "DM Serif Display",serif}
+.cms{list-style:none;margin:0;padding:0 4px 0 0;flex:1 1 auto;overflow-y:auto;min-height:80px}
+.cms li{padding:10px 0;border-bottom:1px solid var(--line)}
+.cms li:last-child{border-bottom:0}
+.cms .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px}
+.cms .h b{font-weight:700}.cms .h time{color:var(--soft);font-size:13px}
+.cms .h .del{margin-left:auto;color:var(--soft);min-height:28px;padding:0 6px;font-size:13px}
+.cms .t{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cms img{display:block;max-width:min(240px,100%);max-height:240px;border-radius:8px;margin-top:6px;background:var(--mat)}
+.cms .none{padding:8px 0}
+.cbox{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.cbox textarea{width:100%;min-height:52px;max-height:160px;resize:vertical;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.4 Karla,system-ui,sans-serif}
+.crow{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font-weight:700;cursor:pointer}
+.chip[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:40px;padding:0 18px}
+.cprev{position:relative;display:inline-block;margin-bottom:8px}
+.cprev[hidden]{display:none}
+.cprev img{display:block;max-height:120px;max-width:200px;border-radius:8px}
+.cprev button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.gifs{margin-bottom:10px}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:240px;overflow-y:auto;margin-top:8px}
+.ggrid button{padding:0;border:0;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--mat);aspect-ratio:1}
+.ggrid img{width:100%;height:100%;object-fit:cover;display:block}
+.pw{margin:6px 0 0;font-size:12px;color:var(--soft);text-align:right}
+.cm{min-height:36px;padding:0 10px;border:0;background:none;color:#5d4a40;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.row .grow{flex:1}
+@media(max-width:860px){.lb{padding:12px;overflow-y:auto;display:block}.stage{display:block;height:auto}
+  .lb .pic img,.lb .pic video{max-height:60vh}.side{margin-top:14px}.cms{max-height:none;overflow:visible}.lb .x{position:fixed;z-index:2}}
+.lb .nav{min-width:44px;min-height:44px;border-radius:50%;border:0;background:#f3ead9;color:#2b1a14;font-size:22px;cursor:pointer}
+.lb .x{position:absolute;top:12px;right:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:20;max-width:90vw}
+.toast[hidden]{display:none}
+@media(max-width:600px){.tools .seg{flex:1}.seg button{flex:1}.plac{width:94%}}
+.tools[hidden]{display:none}
+.link{background:none;border:0;padding:0;color:var(--ox);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:24px}
+.missing{display:grid;place-items:center;min-height:160px;background:var(--mat);color:#6d5546;font-style:italic}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Kulloftet <i>arts</i></h1>
+  <p class="sub">The permanent collection of the loft crew. Every work hung here is priceless, mostly because nobody would pay for it.</p>
+  <div class="rail" aria-hidden="true"></div>
+  <div class="tools" id="tools" hidden>
+    <button class="btn main" id="hang" type="button">Hang a work</button>
+    <div class="seg" role="group" aria-label="Sort">
+      <button type="button" data-s="new" aria-pressed="true">Newest</button>
+      <button type="button" data-s="fun" aria-pressed="false">Most laughs</button>
+    </div>
+    <div class="grow"><input class="search" id="q" type="search" placeholder="Search titles, artists, captions" aria-label="Search"></div>
+  </div>
+  <div class="meta"><span id="count">Opening the gallery…</span><span id="who"></span></div>
+  <div class="note" id="note" hidden></div>
+</header>
+<main class="band">
+  <div class="wall" id="wall"></div>
+  <div class="empty" id="empty" hidden>
+    <div class="frame"><span>This wall is waiting for its first masterpiece</span></div>
+    <button class="btn main" id="hang2" type="button">Hang the first work</button>
+  </div>
+</main>
+
+<div class="modal" id="up" hidden role="dialog" aria-modal="true" aria-labelledby="upT">
+  <form class="sheet" id="upF" novalidate>
+    <h2 id="upT">Hang a work</h2>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose an image, GIF or video"></div>
+    <input type="file" id="file" accept="image/*,video/*" hidden>
+    <label for="title">Title of the work</label>
+    <input class="field" id="title" maxlength="80" placeholder="Study of Henrik Asleep on the Bus" autocomplete="off">
+    <label for="cap">Medium or caption <span style="font-weight:400">(optional)</span></label>
+    <input class="field" id="cap" maxlength="140" placeholder="Screenshot on cracked phone, 2026" autocomplete="off">
+    <p class="err" id="upErr" role="alert"></p>
+    <div class="acts">
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+      <button class="btn main" type="submit" id="upGo">Hang it</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="nm" hidden role="dialog" aria-modal="true" aria-labelledby="nmT">
+  <form class="sheet" id="nmF" novalidate>
+    <h2 id="nmT">Who is the artist?</h2>
+    <p>Your name goes on the placard under everything you hang. It's saved in this browser only.</p>
+    <label for="nmIn">Your name</label>
+    <input class="field" id="nmIn" maxlength="40" autocomplete="nickname" placeholder="Eskil">
+    <p class="err" id="nmErr" role="alert"></p>
+    <div class="acts">
+      <button class="btn ghost" type="button" data-close>Cancel</button>
+      <button class="btn main" type="submit">Save</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="cf" hidden role="dialog" aria-modal="true" aria-labelledby="cfT">
+  <div class="sheet">
+    <h2 id="cfT">Take this work down?</h2>
+    <p id="cfTxt"></p>
+    <div class="acts">
+      <button class="btn ghost" type="button" data-close>Keep it up</button>
+      <button class="btn main" type="button" id="cfGo">Take it down</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Viewing a work">
+  <button class="nav x" type="button" data-close aria-label="Close">×</button>
+  <div class="stage">
+    <div class="view">
+      <div class="pic" id="lbPic"></div>
+      <div class="bar">
+        <button class="nav" type="button" id="lbPrev" aria-label="Previous work">‹</button>
+        <button class="nav" type="button" id="lbNext" aria-label="Next work">›</button>
+      </div>
+    </div>
+    <aside class="side">
+      <div id="lbPl"></div>
+      <h3 class="cmh" id="cmH">Comments</h3>
+      <ol class="cms" id="cms" aria-live="polite"></ol>
+      <form class="cbox" id="cmF" novalidate>
+        <div class="gifs" id="gifs" hidden>
+          <input class="field" id="gifQ" type="search" placeholder="Search GIPHY" aria-label="Search GIFs" autocomplete="off">
+          <div class="ggrid" id="ggrid"></div>
+          <p class="pw">Powered by GIPHY</p>
+        </div>
+        <div class="cprev" id="cmPrev" hidden></div>
+        <textarea id="cmIn" rows="2" maxlength="500" placeholder="Say something about this masterpiece" aria-label="Write a comment"></textarea>
+        <div class="crow">
+          <button type="button" class="chip" id="gifBtn" aria-expanded="false" hidden>GIF</button>
+          <button type="button" class="chip" id="attBtn">Attach GIF or photo</button>
+          <input type="file" id="cmFile" accept="image/*" hidden>
+          <span class="grow"></span>
+          <button class="btn main sm" type="submit" id="cmGo">Send</button>
+        </div>
+        <p class="err" id="cmErr" role="alert"></p>
+      </form>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+/* ====== SETUP: fill these in (see README.md) ====== */
+const CONFIG={
+  url:'https://YOUR-PROJECT-ID.supabase.co',   // Supabase → Project Settings → API → Project URL
+  anonKey:'YOUR-ANON-PUBLIC-KEY',              // Supabase → Project Settings → API → anon public key
+  crewEmail:'crew@kulloftet.art',              // the shared crew user you create in Supabase
+  bucket:'art',
+  giphyKey:''                                  // optional: GIPHY API key for GIF search in comments (README step 6)
+};
+/* ================================================== */
+const MAX_MB=50;
+const $=s=>document.querySelector(s);
+const wall=$('#wall'),note=$('#note');
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'x'+Math.random().toString(36).slice(2)+Date.now().toString(36);
+let device=ls.get('ka-device');if(!device){device=uuid();ls.set('ka-device',device)}
+let myName=ls.get('ka-name')||'';
+let comments=[];
+const commentCount=id=>comments.filter(c=>c.post===id).length;
+const okGiphy=u=>typeof u==='string'&&/^https:\/\/media[0-9]*\.giphy\.com\/[^\s"'<>]+$/.test(u);
+function ago(ts){const s=(Date.now()-ts)/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';return fmt(ts)}
+let sb=null,loaded=false,posts=[],laughs=[],urls={},sort='new',q='',view=[],lbI=-1,firstPaint=true;
+const seen=new Set(),busy=new Set();
+const vio='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){const pr=v.play();pr&&pr.catch(()=>{})}else v.pause()}},{threshold:.25}):null;
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+const fmt=ts=>new Date(ts).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+const laughCount=id=>laughs.filter(l=>l.post===id).length;
+const iLaughed=id=>laughs.some(l=>l.post===id&&l.by===device);
+function setNote(t){note.textContent=t;note.hidden=!t}
+let tt;function flash(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)}
+function showWho(){
+  const w=$('#who');w.replaceChildren();if(!sb||!loaded)return;
+  if(myName){w.append('Hanging as '+myName+' · ');const b=el('button','link','change');b.type='button';b.onclick=()=>askName();w.append(b)}
+}
+
+/* ---------- Rendering ---------- */
+function media(p,big){
+  const src=urls[p.path];
+  if(!src){const s=el('div','missing','Loading…');return s}
+  let m;
+  if(p.kind==='video'){
+    m=el('video');m.loop=true;m.playsInline=true;m.setAttribute('playsinline','');m.setAttribute('aria-label',p.title||'Untitled');
+    if(big){m.controls=true;m.autoplay=true}else{m.muted=true;m.setAttribute('muted','');m.preload='metadata'}
+  }else{m=el('img');m.alt=p.title||'Untitled';if(!big)m.loading='lazy'}
+  m.src=src;return m;
+}
+function placard(p,onCm){
+  const c=el('figcaption','plac');
+  c.append(el('h3','',p.title||'Untitled'));
+  c.append(el('p','by',(p.author||'Someone')+' · '+fmt(p.at)));
+  if(p.caption)c.append(el('p','med',p.caption));
+  const row=el('div','row'),n=laughCount(p.id),mine=iLaughed(p.id);
+  const lb=el('button','ha'+(mine?' on':''),'Ha! '+n);
+  lb.type='button';lb.setAttribute('aria-pressed',String(mine));lb.setAttribute('aria-label',(mine?'Remove your laugh, ':'Laugh, ')+n+' laughs');
+  lb.onclick=()=>toggleLaugh(p.id);row.append(lb);
+  const nc=commentCount(p.id),cb=el('button','cm',nc?(nc+(nc>1?' comments':' comment')):'Comment');
+  cb.type='button';cb.onclick=onCm;row.append(cb,el('span','grow'));
+  if(p.device===device){const d=el('button','del','Take down');d.type='button';d.onclick=()=>askDelete(p);row.append(d)}
+  c.append(row);return c;
+}
+function card(p,i){
+  const f=el('figure','work');
+  if(!seen.has(p.id)){seen.add(p.id);if(!firstPaint)f.classList.add('new')}
+  const fr=el('button','frame');fr.type='button';fr.setAttribute('aria-label','View '+(p.title||'Untitled'));
+  const m=media(p,false);fr.append(m);
+  if(p.kind==='video'){fr.append(el('span','tag','Video'));if(vio&&m.tagName==='VIDEO')vio.observe(m)}
+  fr.onclick=()=>openLb(i);
+  f.append(fr,placard(p,()=>openLb(i,true)));return f;
+}
+function render(){
+  const ql=q.trim().toLowerCase();
+  view=posts.filter(p=>!ql||[p.title,p.caption,p.author].some(s=>(s||'').toLowerCase().includes(ql)));
+  view.sort(sort==='fun'?(a,b)=>laughCount(b.id)-laughCount(a.id)||b.at-a.at:(a,b)=>b.at-a.at);
+  if(vio)wall.querySelectorAll('video').forEach(v=>vio.unobserve(v));
+  wall.replaceChildren();
+  $('#count').textContent=!loaded?'Opening the gallery…':posts.length?posts.length+(posts.length>1?' works':' work')+' on the wall':'Nothing on the wall yet';
+  $('#empty').hidden=!(loaded&&!posts.length);
+  if(posts.length&&!view.length)wall.append(el('p','none','No works match that search.'));
+  view.forEach((p,i)=>wall.append(card(p,i)));
+  if(loaded&&posts.length)firstPaint=false;
+  if(lbI>=0)paintLb();
+  showWho();
+}
+
+/* ---------- Data ---------- */
+let loading=false,again=false;
+async function load(){
+  if(loading){again=true;return}loading=true;
+  try{
+    const [p,l,c]=await Promise.all([
+      sb.from('posts').select('id,path,kind,title,caption,author,device,created_at').order('created_at',{ascending:false}).limit(1000),
+      sb.from('laughs').select('post_id,device').limit(20000),
+      sb.from('comments').select('id,post_id,body,gif_url,gif_path,author,device,created_at').order('created_at',{ascending:true}).limit(10000)
+    ]);
+    if(p.error)throw p.error;
+    posts=p.data.filter(x=>typeof x.path==='string').map(x=>({id:x.id,path:x.path,kind:x.kind==='video'?'video':'image',title:x.title,caption:x.caption,author:x.author,device:x.device,at:Date.parse(x.created_at)}));
+    laughs=(l.data||[]).map(x=>({post:x.post_id,by:x.device}));
+    if(!c.error)comments=(c.data||[]).map(x=>({id:x.id,post:x.post_id,body:x.body||'',gif:okGiphy(x.gif_url)?x.gif_url:null,gifPath:typeof x.gif_path==='string'?x.gif_path:null,author:x.author,device:x.device,at:Date.parse(x.created_at)}));
+    const need=posts.map(x=>x.path).concat(comments.map(x=>x.gifPath).filter(Boolean)).filter(x=>!urls[x]);
+    for(let i=0;i<need.length;i+=100){
+      const r=await sb.storage.from(CONFIG.bucket).createSignedUrls(need.slice(i,i+100),60*60*12);
+      (r.data||[]).forEach(d=>{if(d.signedUrl&&/^https:\/\//.test(d.signedUrl))urls[d.path]=d.signedUrl});
+    }
+    loaded=true;if(note.dataset.k==='net'){setNote('');note.dataset.k=''}render();
+  }catch(e){
+    loaded=true;setNote('Could not reach the gallery right now. It will try again by itself.');note.dataset.k='net';render();
+  }
+  loading=false;if(again){again=false;load()}
+}
+let st;const sched=()=>{clearTimeout(st);st=setTimeout(load,400)};
+
+async function toggleLaugh(pid){
+  if(busy.has(pid))return;busy.add(pid);
+  const had=iLaughed(pid);
+  laughs=had?laughs.filter(l=>!(l.post===pid&&l.by===device)):laughs.concat({post:pid,by:device});render();
+  const r=had?await sb.from('laughs').delete().eq('post_id',pid).eq('device',device)
+             :await sb.from('laughs').insert({post_id:pid,device});
+  if(r.error&&!/duplicate/i.test(r.error.message||'')){flash('Could not save that laugh.');sched()}
+  busy.delete(pid);
+}
+
+/* ---------- Modals ---------- */
+let lastFocus=null;
+function openM(m){lastFocus=document.activeElement;m.hidden=false;const f=m.querySelector('input,button');f&&f.focus()}
+function closeM(m){
+  m.hidden=true;
+  if(m.id==='lb'){lbI=-1;lbPost=null;$('#lbPic').replaceChildren();closeGifs()}
+  if(m.id==='up'){const v=$('#drop video');v&&v.pause()}
+  lastFocus&&lastFocus.focus&&lastFocus.focus();
+}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeM(m)}));
+document.addEventListener('keydown',e=>{
+  const open=[...document.querySelectorAll('.modal')].find(m=>!m.hidden);if(!open)return;
+  if(e.key==='Escape')closeM(open);
+  const typing=/^(INPUT|TEXTAREA)$/.test((e.target&&e.target.tagName)||'');
+  if(open.id==='lb'&&!typing&&e.key==='ArrowLeft')stepLb(-1);
+  if(open.id==='lb'&&!typing&&e.key==='ArrowRight')stepLb(1);
+});
+
+/* Name */
+let afterName=null;
+function askName(then){afterName=then||null;$('#nmIn').value=myName;$('#nmErr').textContent='';openM($('#nm'))}
+$('#nmF').onsubmit=e=>{
+  e.preventDefault();const v=$('#nmIn').value.trim();
+  if(!v){$('#nmErr').textContent='Every artist needs a name.';return}
+  myName=v;ls.set('ka-name',v);closeM($('#nm'));render();
+  if(afterName){const f=afterName;afterName=null;f()}
+};
+
+/* Lightbox */
+let lbPost=null;
+function openLb(i,toComments){lbI=i;paintLb();openM($('#lb'));if(toComments)setTimeout(()=>$('#cmIn').focus(),0)}
+function paintLb(){
+  const p=view[lbI];if(!p){closeM($('#lb'));return}
+  if(lbPost!==p.id){lbPost=p.id;resetComposer();closeGifs()}
+  paintComments(p);
+  const box=$('#lbPic'),cur=box.firstElementChild;
+  if(!cur||cur.dataset.a!==p.path){
+    const m=media(p,true);m.dataset.a=p.path;box.replaceChildren(m);
+    if(m.tagName==='VIDEO'){const pr=m.play();pr&&pr.catch(()=>{m.muted=true;m.play().catch(()=>{})})}
+  }
+  $('#lbPl').replaceChildren(placard(p,()=>$('#cmIn').focus()));
+  $('#lbPrev').disabled=lbI<=0;$('#lbNext').disabled=lbI>=view.length-1;
+}
+function stepLb(d){const n=lbI+d;if(n>=0&&n<view.length){lbI=n;paintLb()}}
+
+/* ---------- Comments ---------- */
+const cms=$('#cms'),cmIn=$('#cmIn'),cmErr=$('#cmErr'),gifsBox=$('#gifs'),ggrid=$('#ggrid');
+let pending=null,lastCmKey='';
+function paintComments(p){
+  const list=comments.filter(c=>c.post===p.id);
+  const key=p.id+'|'+list.map(c=>c.id).join(',')+'|'+list.filter(c=>c.gifPath&&urls[c.gifPath]).length;
+  const n=list.length;$('#cmH').textContent=n?n+(n>1?' comments':' comment'):'Comments';
+  if(key===lastCmKey){cms.querySelectorAll('time').forEach(t=>t.textContent=ago(+t.dataset.ts));return}
+  const nearBottom=cms.scrollHeight-cms.scrollTop-cms.clientHeight<60,switched=!lastCmKey.startsWith(p.id+'|');
+  lastCmKey=key;cms.replaceChildren();
+  if(!n)cms.append(el('li','none','No comments yet. Be the first to critique this work.'));
+  for(const c of list){
+    const li=el('li'),h=el('div','h');
+    h.append(el('b','',c.author||'Someone'));
+    const t=el('time','',ago(c.at));t.dataset.ts=String(c.at);t.title=new Date(c.at).toLocaleString();h.append(t);
+    if(c.device===device){const d=el('button','del','Delete');d.type='button';d.setAttribute('aria-label','Delete your comment');d.onclick=()=>delComment(c);h.append(d)}
+    li.append(h);
+    if(c.body)li.append(el('p','t',c.body));
+    const src=c.gif||(c.gifPath&&urls[c.gifPath]);
+    if(src){const im=el('img');im.src=src;im.alt='GIF';im.loading='lazy';li.append(im)}
+    cms.append(li);
+  }
+  if(nearBottom||switched)cms.scrollTop=cms.scrollHeight;
+}
+function setPending(x){
+  if(pending&&pending.blob)URL.revokeObjectURL(pending.preview);
+  pending=x;const box=$('#cmPrev');box.replaceChildren();box.hidden=!x;
+  if(x){const im=el('img');im.src=x.preview;im.alt='Attached GIF';const b=el('button','','×');b.type='button';b.setAttribute('aria-label','Remove attachment');b.onclick=()=>setPending(null);box.append(im,b)}
+}
+function resetComposer(){cmIn.value='';cmErr.textContent='';setPending(null)}
+async function delComment(c){
+  const r=await sb.from('comments').delete().eq('id',c.id);
+  if(r.error){flash('Could not delete that comment.');return}
+  if(c.gifPath)sb.storage.from(CONFIG.bucket).remove([c.gifPath]);
+  comments=comments.filter(x=>x.id!==c.id);render();
+}
+let sending=false;
+async function sendComment(){
+  const p=view[lbI];if(!p||sending)return;
+  const body=cmIn.value.trim();
+  if(!body&&!pending){cmErr.textContent='Write something or add a GIF.';return}
+  if(!myName){askName(sendComment);return}
+  sending=true;const b=$('#cmGo');b.disabled=true;b.textContent='Sending…';cmErr.textContent='';
+  let gifPath=null;
+  try{
+    if(pending&&pending.file){
+      const f=pending.file,ext=((f.name.split('.').pop()||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5))||'gif';
+      gifPath='c/'+new Date().getFullYear()+'/'+uuid()+'.'+ext;
+      const up=await sb.storage.from(CONFIG.bucket).upload(gifPath,f,{contentType:f.type,cacheControl:'31536000',upsert:false});
+      if(up.error)throw up.error;
+    }
+    const ins=await sb.from('comments').insert({post_id:p.id,body,gif_url:pending&&pending.url||null,gif_path:gifPath,author:myName,device});
+    if(ins.error){if(gifPath)await sb.storage.from(CONFIG.bucket).remove([gifPath]);throw ins.error}
+    resetComposer();closeGifs();lastCmKey='';await load();cms.scrollTop=cms.scrollHeight;
+  }catch(e){cmErr.textContent='Could not send that comment. Please try again.'}
+  sending=false;b.disabled=false;b.textContent='Send';
+}
+$('#cmF').onsubmit=e=>{e.preventDefault();sendComment()};
+cmIn.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendComment()}});
+/* Attach own GIF / photo */
+$('#attBtn').onclick=()=>$('#cmFile').click();
+$('#cmFile').onchange=e=>{
+  const f=e.target.files[0];e.target.value='';cmErr.textContent='';if(!f)return;
+  if(!/^image\//.test(f.type)){cmErr.textContent='Attach a GIF or an image.';return}
+  if(f.size>10*1024*1024){cmErr.textContent='Attachments can be up to 10 MB.';return}
+  closeGifs();setPending({file:f,blob:true,preview:URL.createObjectURL(f)});cmIn.focus();
+};
+cmIn.addEventListener('paste',e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it){const f=it.getAsFile();if(f&&f.size<=10*1024*1024){e.preventDefault();setPending({file:f,blob:true,preview:URL.createObjectURL(f)})}}});
+/* GIPHY search */
+function closeGifs(){gifsBox.hidden=true;$('#gifBtn').setAttribute('aria-expanded','false')}
+let gctl=null,gt;
+async function gifSearch(q){
+  if(!CONFIG.giphyKey)return;
+  const base='https://api.giphy.com/v1/gifs/'+(q?'search':'trending')+'?api_key='+encodeURIComponent(CONFIG.giphyKey)+'&limit=24&rating=pg-13'+(q?'&q='+encodeURIComponent(q):'');
+  if(gctl)gctl.abort();gctl=new AbortController();
+  ggrid.replaceChildren(el('p','none','Loading GIFs…'));
+  try{
+    const r=await fetch(base,{signal:gctl.signal});if(!r.ok)throw new Error(r.status);
+    const j=await r.json();ggrid.replaceChildren();
+    for(const g of (j.data||[])){
+      const im=g.images||{},small=((im.fixed_width_small||im.fixed_width||{}).url||'').split('?')[0],full=((im.downsized||im.fixed_width||{}).url||'').split('?')[0];
+      if(!okGiphy(small)||!okGiphy(full))continue;
+      const b=el('button');b.type='button';b.setAttribute('aria-label',g.title||'GIF');
+      const i=el('img');i.src=small;i.alt='';i.loading='lazy';b.append(i);
+      b.onclick=()=>{setPending({url:full,preview:small});closeGifs();cmIn.focus()};
+      ggrid.append(b);
+    }
+    if(!ggrid.children.length)ggrid.append(el('p','none','No GIFs found.'));
+  }catch(e){if(e.name!=='AbortError')ggrid.replaceChildren(el('p','none','Could not load GIFs right now.'))}
+}
+$('#gifBtn').hidden=!CONFIG.giphyKey;
+$('#gifBtn').onclick=()=>{
+  const open=gifsBox.hidden;gifsBox.hidden=!open;$('#gifBtn').setAttribute('aria-expanded',String(open));
+  if(open){$('#gifQ').value='';gifSearch('');$('#gifQ').focus()}
+};
+$('#gifQ').oninput=e=>{clearTimeout(gt);gt=setTimeout(()=>gifSearch(e.target.value.trim()),300)};
+$('#gifQ').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
+$('#lbPrev').onclick=()=>stepLb(-1);$('#lbNext').onclick=()=>stepLb(1);
+
+/* Delete */
+let toDel=null;
+function askDelete(p){toDel=p;$('#cfTxt').textContent='"'+(p.title||'Untitled')+'" will be removed from the wall for everyone, along with its laughs.';openM($('#cf'))}
+$('#cfGo').onclick=async()=>{
+  const p=toDel;if(!p)return;const b=$('#cfGo');b.disabled=true;
+  const r=await sb.from('posts').delete().eq('id',p.id);
+  if(r.error)flash('Could not take it down.');
+  else{await sb.storage.from(CONFIG.bucket).remove([p.path]);closeM($('#cf'));if(!$('#lb').hidden)closeM($('#lb'));flash('Taken down.');load()}
+  b.disabled=false;
+};
+
+/* Upload */
+let file=null,prevUrl=null;
+const drop=$('#drop'),fileIn=$('#file'),upErr=$('#upErr');
+function resetUp(){
+  file=null;if(prevUrl)URL.revokeObjectURL(prevUrl);prevUrl=null;$('#title').value='';$('#cap').value='';upErr.textContent='';
+  const s=el('span');s.append('Drop a funny image, GIF or video here, or tap to choose one',el('br'),el('small','','JPG, PNG, GIF, WebP, MP4, WebM or MOV, up to '+MAX_MB+' MB'));
+  drop.replaceChildren(s);$('#upGo').disabled=false;$('#upGo').textContent='Hang it';
+}
+function pick(f){
+  upErr.textContent='';if(!f)return;
+  const isVid=/^video\//.test(f.type);
+  if(!isVid&&!/^image\//.test(f.type)){upErr.textContent='That file is not an image, GIF or video.';return}
+  if(f.size>MAX_MB*1024*1024){upErr.textContent='That file is over '+MAX_MB+' MB. Try a shorter clip or a smaller file.';return}
+  file=f;if(prevUrl)URL.revokeObjectURL(prevUrl);prevUrl=URL.createObjectURL(f);
+  let im;
+  if(isVid){im=el('video');im.muted=true;im.loop=true;im.autoplay=true;im.playsInline=true;im.setAttribute('playsinline','');im.controls=true;
+    im.onerror=()=>{upErr.textContent='This browser cannot preview that video. It may not play for others either; MP4 is the safest format.'}}
+  else{im=el('img');im.alt='Preview'}
+  im.src=prevUrl;drop.replaceChildren(im);
+  if(!$('#title').value)$('#title').focus();
+}
+function openUp(){if(!myName){askName(openUp);return}resetUp();openM($('#up'))}
+$('#hang').onclick=openUp;$('#hang2').onclick=openUp;
+drop.onclick=()=>fileIn.click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileIn.click()}};
+fileIn.onchange=()=>{pick(fileIn.files[0]);fileIn.value=''};
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
+$('#up').addEventListener('paste',e=>{const it=[...(e.clipboardData?.items||[])].find(i=>/^(image|video)\//.test(i.type));if(it)pick(it.getAsFile())});
+$('#upF').onsubmit=async e=>{
+  e.preventDefault();
+  if(!file){upErr.textContent='Choose an image, GIF or video first.';return}
+  const title=$('#title').value.trim();
+  if(!title){upErr.textContent='Every masterpiece needs a title.';$('#title').focus();return}
+  const b=$('#upGo');b.disabled=true;b.textContent=file.size>8e6?'Uploading… big files take a moment':'Hanging…';upErr.textContent='';
+  const kind=/^video\//.test(file.type)?'video':'image';
+  const ext=((file.name.split('.').pop()||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5))||(kind==='video'?'mp4':'jpg');
+  const path=new Date().getFullYear()+'/'+uuid()+'.'+ext;
+  try{
+    const up=await sb.storage.from(CONFIG.bucket).upload(path,file,{contentType:file.type,cacheControl:'31536000',upsert:false});
+    if(up.error)throw up.error;
+    const ins=await sb.from('posts').insert({path,kind,title,caption:$('#cap').value.trim(),author:myName,device});
+    if(ins.error){await sb.storage.from(CONFIG.bucket).remove([path]);throw ins.error}
+    closeM($('#up'));flash('Hung on the wall.');load();
+  }catch(err){
+    const m=String(err&&err.message||'');
+    upErr.textContent=/size|large|413/i.test(m)?'That file is too big for the gallery.':/quota|storage/i.test(m)?'The gallery storage is full. Take some old works down first.':'Upload failed. Please try again.';
+    b.disabled=false;b.textContent='Hang it';
+  }
+};
+
+/* Controls */
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  sort=b.dataset.s;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
+let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value;render()},120)};
+
+/* ---------- Start: invite link → crew sign-in ---------- */
+function gate(msg){$('#tools').hidden=true;$('#empty').hidden=true;$('#count').textContent='';wall.replaceChildren();setNote(msg)}
+(async()=>{
+  render();
+  if(!window.supabase||CONFIG.url.includes('YOUR-')){gate('The gallery is not set up yet: fill in the Supabase details at the top of the script in index.html.');return}
+  sb=window.supabase.createClient(CONFIG.url,CONFIG.anonKey,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ka-auth'}});
+  let code='';try{code=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(code)history.replaceState(null,'',location.pathname+location.search);
+  let session=(await sb.auth.getSession()).data.session;
+  if(code){
+    const r=await sb.auth.signInWithPassword({email:CONFIG.crewEmail,password:code});
+    if(r.error&&!session){gate('That invite link did not work. Ask a friend for the current link.');return}
+    if(!r.error)session=r.data.session;
+  }
+  if(!session){gate('Kulloftet arts is invite-only. Open it with the link your friends sent you.');return}
+  $('#tools').hidden=false;
+  await load();
+  sb.channel('wall')
+    .on('postgres_changes',{event:'*',schema:'public',table:'posts'},sched)
+    .on('postgres_changes',{event:'*',schema:'public',table:'laughs'},sched)
+    .on('postgres_changes',{event:'*',schema:'public',table:'comments'},sched)
+    .subscribe();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sched()});
+  setInterval(()=>{urls={};load()},6*60*60*1000);
+})();
+}
+</script>
+</body>
+</html>
