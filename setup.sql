@@ -47,6 +47,12 @@ alter table public.comments enable row level security;
 drop policy if exists "crew only" on public.comments;
 create policy "crew only" on public.comments for all to authenticated using (true) with check (true);
 
+-- Let the signed-in crew account use the tables through the API
+-- (newer Supabase projects don't grant this automatically). Nothing is granted to anon.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.posts, public.laughs, public.comments to authenticated;
+revoke all on public.posts, public.laughs, public.comments from anon;
+
 -- Live updates for everyone who has the page open (safe to run again)
 do $$
 declare t text;
